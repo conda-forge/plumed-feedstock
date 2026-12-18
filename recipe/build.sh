@@ -22,6 +22,9 @@ if [[ $(uname) == "Linux" ]]; then
   export STATIC_LIBS="-Wl,-rpath-link,$PREFIX/lib $STATIC_LIBS"
   # -lrt is required to link clock_gettime
   export LIBS="-lrt $LIBS"
+else
+  # reserve header space, since install_name_tool adds an rpath to plumed-runtime after linking
+  export STATIC_LIBS="-Wl,-headerpad_max_install_names $STATIC_LIBS"
 fi
 
 # we also store path so that software linking libplumedWrapper.a knows where libplumedKernel can be found.
