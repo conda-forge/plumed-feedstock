@@ -2,10 +2,10 @@ schema_version: 1
 
 context:
   name: "plumed"
-  version: "2.10.2"
+  version: "2.10.3"
   mpi_prefix: ${{ "nompi" if mpi == "nompi" else "mpi_" + mpi }}
   # Prioritize nompi via build number
-  build_number: ${{ 1 + (100 if mpi == "nompi" else 0) }}
+  build_number: 0
 
 package:
   name: ${{ name }}
@@ -13,7 +13,7 @@ package:
 
 source:
   url: https://github.com/${{ name }}/${{ name }}2/archive/v${{ version }}.tar.gz
-  sha256: 74b3f35b62a338716efd3455aa488e292728b62a6cef71d9d3a9f41ff5a8733c
+  sha256: c1ffd32372a368ec02c944de1741ef4d2dd37a341c4bc487ac229401ecf5ec96
 
 build:
   number: ${{ build_number }}
