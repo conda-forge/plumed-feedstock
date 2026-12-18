@@ -5,7 +5,7 @@ context:
   version: "2.10.3"
   mpi_prefix: ${{ "nompi" if mpi == "nompi" else "mpi_" + mpi }}
   # Prioritize nompi via build number
-  build_number: 0
+  build_number: ${{ 0 + (100 if mpi == "nompi" else 0) }}
 
 package:
   name: ${{ name }}
